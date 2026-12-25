@@ -258,3 +258,79 @@ svg { display: block; fill: currentColor; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== AZC 상단 슬림 교대 광고 배너 (크림·골드 · azc.kr/sheet/ 감성 · 4종 5초 교대 · × 닫기 sessionStorage) ===== */
+.azc-house-ad-wrap { position: absolute; z-index: 3; top: 94px; left: 50%; width: min(1180px, calc(100% - 48px)); transform: translateX(-50%); pointer-events: none; }
+.azc-house-ad-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(186, 142, 54, 0.34);
+  background: linear-gradient(180deg, #FFFDF7 0%, #FBF3DF 100%);
+  box-shadow: 0 8px 22px rgba(5, 24, 44, 0.3);
+  overflow: hidden;
+}
+.azc-house-ad-bar[hidden] { display: none; }
+.azc-house-ad-track { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; }
+.azc-house-ad-slide {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 2px 7px 10px;
+  color: #54462A;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.azc-house-ad-slide.is-on { display: flex; }
+.azc-house-ad-slide:active { opacity: 0.72; }
+.azc-house-ad-badge {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #8A6112;
+  background: rgba(224, 176, 71, 0.18);
+  border: 1px solid rgba(186, 142, 54, 0.34);
+}
+.azc-house-ad-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  color: #54462A;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.azc-house-ad-text b { font-weight: 800; color: #2E2311; }
+.azc-house-ad-go { flex: 0 0 auto; font-size: 14px; font-weight: 800; line-height: 1; color: #8A6112; }
+.azc-house-ad-close {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #9B8B68;
+  width: 36px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.azc-house-ad-close:active { background: rgba(0, 0, 0, 0.06); }
+.azc-house-ad-close svg { width: 13px; height: 13px; }
+@media (max-width: 740px) {
+  .azc-house-ad-wrap { top: 74px; width: min(620px, calc(100% - 34px)); }
+  .azc-house-ad-text { font-size: 11.5px; }
+}

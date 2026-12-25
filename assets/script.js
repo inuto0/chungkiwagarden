@@ -44,3 +44,85 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+
+(() => {
+  const AD_CLOSED_KEY = 'azc_house_ad_closed';
+  const AD_ROTATE_MS = 5000;
+  const AD_WINDOW_MS = 60000;
+  const AD_OPEN_START = 10 * 60;   // 10:00 KST
+  const AD_OPEN_END = 17 * 60;     // 17:00 KST (이상이면 숨김)
+  const bar = document.getElementById('azcHouseAdBar');
+  if (!bar) return;
+  const wrap = bar.closest('.azc-house-ad-wrap') || bar;
+  const slides = Array.from(bar.querySelectorAll('.azc-house-ad-slide'));
+  const closeBtn = document.getElementById('azcHouseAdClose');
+  let idx = 0;
+  let rotTimer = null;
+  let shown = false;
+
+  const isClosed = () => { try { return sessionStorage.getItem(AD_CLOSED_KEY) === '1'; } catch (e) { return false; } };
+  // 기기 타임존과 무관하게 한국 시간(Asia/Seoul) 기준 분 단위 시각
+  const kstMinutes = () => {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      let h = 0, m = 0;
+      parts.forEach((p) => {
+        if (p.type === 'hour') h = parseInt(p.value, 10) % 24;
+        else if (p.type === 'minute') m = parseInt(p.value, 10);
+      });
+      return h * 60 + m;
+    } catch (e) {
+      const d = new Date(Date.now() + 9 * 3600 * 1000); // KST(UTC+9, DST 없음) 폴백
+      return d.getUTCHours() * 60 + d.getUTCMinutes();
+    }
+  };
+  const inAdWindow = () => { const t = kstMinutes(); return t >= AD_OPEN_START && t < AD_OPEN_END; };
+  const show = (i) => {
+    if (!slides.length) return;
+    idx = ((i % slides.length) + slides.length) % slides.length;
+    slides.forEach((s, n) => {
+      const on = n === idx;
+      s.classList.toggle('is-on', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.tabIndex = on ? 0 : -1;
+    });
+  };
+  const stopRotation = () => { if (rotTimer) { clearInterval(rotTimer); rotTimer = null; } };
+  const hideAll = () => {
+    wrap.style.display = 'none';
+    bar.hidden = true;
+    stopRotation();
+    shown = false;
+  };
+  const evaluateWindow = () => {
+    if (isClosed() || !inAdWindow()) { hideAll(); return; }
+    if (shown) return;
+    wrap.style.display = '';
+    bar.hidden = false;
+    shown = true;
+    show(0);
+    stopRotation();
+    if (slides.length > 1) {
+      rotTimer = setInterval(() => { if (!document.hidden) show(idx + 1); }, AD_ROTATE_MS);
+    }
+  };
+
+  closeBtn?.addEventListener('click', () => {
+    try { sessionStorage.setItem(AD_CLOSED_KEY, '1'); } catch (e) {}
+    hideAll();
+  });
+  slides.forEach((a) => {
+    a.addEventListener('click', () => {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', 'house_promo_click', { target: a.getAttribute('data-ga-target') || '', link_url: a.href });
+        }
+      } catch (e) {}
+    });
+  });
+
+  evaluateWindow();
+  setInterval(evaluateWindow, AD_WINDOW_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) evaluateWindow(); });
+})();
