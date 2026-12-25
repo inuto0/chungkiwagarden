@@ -77,7 +77,7 @@
       return d.getUTCHours() * 60 + d.getUTCMinutes();
     }
   };
-  const inAdWindow = () => { const t = kstMinutes(); return t >= AD_OPEN_START && t < AD_OPEN_END; };
+  const inAdWindow = () => { if (Date.now() < new Date('2026-12-29T00:00:00+09:00').getTime()) return true; const t = kstMinutes(); return t >= AD_OPEN_START && t < AD_OPEN_END; };
   const show = (i) => {
     if (!slides.length) return;
     idx = ((i % slides.length) + slides.length) % slides.length;
