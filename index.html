@@ -275,6 +275,29 @@
     <a href="#location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg>오시는 길</a>
   </div>
 
+  <!-- 새해 인사 · AZC 악보집 감사 선물 팝업 (하루 숨김 localStorage · 2027-01-31 23:59:59 KST 자동 만료 · GA4 house_promo_click) -->
+  <div id="nyPopBackdrop" class="ny-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="nyPopTitle" hidden>
+    <div class="ny-pop-card" tabindex="-1">
+      <button type="button" class="ny-pop-x" id="nyPopCloseX" aria-label="닫기">×</button>
+      <span class="ny-pop-brand"><svg class="ny-pop-brand-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/></svg> 청기와가든</span>
+      <h2 class="ny-pop-title" id="nyPopTitle">🎍 새해 복 많이 받으세요!</h2>
+      <div class="ny-pop-body">
+        <p>2026년 한 해 동안 청기와가든을 찾아 주셔서 진심으로 감사합니다.</p>
+        <p>감사의 마음을 담아 <strong>AZC 악보집 1년 무료 확장팩</strong>을 선물로 준비했습니다.</p>
+        <p>2027년에도 건강하고 행복한 한 해 보내시고, 앞으로도 많은 이용 부탁드립니다!</p>
+      </div>
+      <p class="ny-pop-note">(2027년 1월 31일까지 등록 무료)</p>
+      <a id="nyPopGiftLink" class="ny-pop-gift" href="https://www.azc.kr/sheet/?gift=YT2027" target="_blank" rel="noopener noreferrer">
+        <img src="https://www.azc.kr/sheet/icon-192.png" alt="AZC 악보집 앱 아이콘" width="48" height="48">
+        <span class="ny-pop-gift-txt">AZC 악보집 · 1년 무료 선물 <span class="ny-pop-nowrap">받기 →</span></span>
+      </a>
+      <div class="ny-pop-foot">
+        <label class="ny-pop-today"><input type="checkbox" id="nyPopHideToday"> <span>오늘 하루 보지 않기</span></label>
+        <button type="button" class="ny-pop-close" id="nyPopCloseBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/script.js"></script>
 </body>
 </html>

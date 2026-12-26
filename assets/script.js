@@ -126,3 +126,53 @@
   setInterval(evaluateWindow, AD_WINDOW_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) evaluateWindow(); });
 })();
+
+
+/* 새해 인사 · AZC 악보집 감사 선물 팝업: KST 하루 숨김 · 2027-01-31 23:59:59 KST 자동 만료 · ×/배경/Escape 닫기 · 선물 클릭 GA4 */
+(() => {
+  const KEY = 'ckg_newyear_pop_hide_date';
+  const EXPIRES = new Date('2027-01-31T23:59:59+09:00').getTime();
+  const back = document.getElementById('nyPopBackdrop');
+  if (!back) return;
+  if (Date.now() > EXPIRES) return; // 2027-02-01 00:00 KST 이후 자동 만료
+  const kstToday = () => {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      let y = '', m = '', d = '';
+      parts.forEach((p) => {
+        if (p.type === 'year') y = p.value;
+        else if (p.type === 'month') m = p.value;
+        else if (p.type === 'day') d = p.value;
+      });
+      return y + '-' + m + '-' + d;
+    } catch (e) {
+      const d = new Date(Date.now() + 9 * 3600 * 1000); // KST(UTC+9, DST 없음) 폴백
+      return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+    }
+  };
+  const today = kstToday();
+  try { if (localStorage.getItem(KEY) === today) return; } catch (e) {}
+  const card = back.querySelector('.ny-pop-card');
+  const openPop = () => {
+    back.hidden = false;
+    window.requestAnimationFrame(() => back.classList.add('is-open'));
+    if (card) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  const closePop = () => {
+    const chk = document.getElementById('nyPopHideToday');
+    if (chk && chk.checked) { try { localStorage.setItem(KEY, today); } catch (e) {} }
+    back.classList.remove('is-open');
+    back.hidden = true;
+  };
+  openPop();
+  document.getElementById('nyPopCloseX').addEventListener('click', closePop);
+  document.getElementById('nyPopCloseBtn').addEventListener('click', closePop);
+  back.addEventListener('click', (e) => { if (e.target === back) closePop(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !back.hidden) closePop(); });
+  const gift = document.getElementById('nyPopGiftLink');
+  if (gift) gift.addEventListener('click', () => {
+    if (typeof gtag === 'function') {
+      try { gtag('event', 'house_promo_click', { source: 'chungkiwagarden', target: 'sheet_popup_from_garden' }); } catch (e) {}
+    }
+  });
+})();

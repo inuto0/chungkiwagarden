@@ -334,3 +334,36 @@ svg { display: block; fill: currentColor; }
   .azc-house-ad-wrap { top: 74px; width: min(620px, calc(100% - 34px)); }
   .azc-house-ad-text { font-size: 11.5px; }
 }
+
+/* ===== 새해 인사 · AZC 악보집 감사 선물 팝업 (아이보리·골드 · 2027-01-31 23:59:59 KST 자동 만료 · localStorage 하루 숨김 · GA4 house_promo_click) ===== */
+.ny-pop-backdrop { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; background: rgba(28, 25, 23, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity .22s ease; }
+.ny-pop-backdrop[hidden] { display: none !important; }
+.ny-pop-backdrop.is-open { opacity: 1; }
+.ny-pop-card { position: relative; width: 100%; max-width: 400px; margin: auto; padding: 26px 20px 14px; text-align: center; color: #44403c; background: linear-gradient(165deg, #fffdf7 0%, #fdf6e7 58%, #f7ead0 100%); border: 1px solid #e2c88f; border-radius: 22px; box-shadow: 0 24px 60px -18px rgba(28, 25, 23, .55), inset 0 2px 0 rgba(255, 255, 255, .7); transform: translateY(10px) scale(.98); transition: transform .24s ease; }
+.ny-pop-backdrop.is-open .ny-pop-card { transform: none; }
+.ny-pop-card:focus { outline: none; }
+.ny-pop-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 22px; line-height: 1; color: #78350f; background: rgba(120, 83, 50, .08); border: 0; border-radius: 999px; cursor: pointer; transition: background-color .15s ease; }
+.ny-pop-x:hover { background: rgba(120, 83, 50, .16); }
+.ny-pop-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #92400e; }
+.ny-pop-brand-leaf { width: 13px; height: 13px; flex: 0 0 auto; fill: #3a7d3f; }
+.ny-pop-title { margin: 8px 0 12px; font-size: 21px; font-weight: 800; line-height: 1.35; color: #431407; word-break: keep-all; }
+@media (min-width: 640px) { .ny-pop-title { font-size: 24px; } }
+.ny-pop-body { margin: 0; font-size: 13.5px; line-height: 1.72; color: #57534e; word-break: keep-all; }
+@media (min-width: 640px) { .ny-pop-body { font-size: 14.5px; } }
+.ny-pop-body p { margin: 0 0 5px; }
+.ny-pop-body p:last-child { margin-bottom: 0; }
+.ny-pop-body strong { color: #78350f; font-weight: 700; }
+.ny-pop-note { margin: 9px 0 0; font-size: 12px; font-style: italic; color: #a16207; }
+.ny-pop-gift { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 15px; padding: 11px 13px; text-decoration: none; color: #fff7e6; background: linear-gradient(135deg, #1e293b 0%, #334155 58%, #78350f 135%); border: 1px solid rgba(226, 200, 143, .6); border-radius: 15px; box-shadow: 0 8px 20px -8px rgba(30, 41, 59, .55); transition: transform .15s ease, box-shadow .15s ease; }
+.ny-pop-gift:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(30, 41, 59, .6); }
+.ny-pop-gift:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+.ny-pop-gift img { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; background: #0f172a; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.ny-pop-gift-txt { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+@media (min-width: 640px) { .ny-pop-gift-txt { font-size: 15px; } }
+.ny-pop-nowrap { white-space: nowrap; }
+.ny-pop-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(180, 140, 70, .28); }
+.ny-pop-today { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #78716c; white-space: nowrap; cursor: pointer; }
+.ny-pop-today input { width: 14px; height: 14px; margin: 0; accent-color: #92400e; }
+.ny-pop-close { padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: #78350f; background: rgba(180, 130, 60, .12); border: 1px solid rgba(180, 130, 60, .38); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.ny-pop-close:hover { background: rgba(180, 130, 60, .2); }
+@media (prefers-reduced-motion: reduce) { .ny-pop-backdrop, .ny-pop-card, .ny-pop-gift { transition: none; } }
